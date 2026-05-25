@@ -1,0 +1,5 @@
+out/
+target/
+keys/
+lib/*.jar
+sources.txt
