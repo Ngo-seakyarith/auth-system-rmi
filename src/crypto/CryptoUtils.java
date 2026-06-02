@@ -3,6 +3,7 @@ package crypto;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import java.security.GeneralSecurityException;
 import java.security.KeyFactory;
@@ -18,6 +19,7 @@ import java.util.Base64;
 
 public final class CryptoUtils {
     private static final SecureRandom RANDOM = new SecureRandom();
+    private static final int GCM_TAG_BITS = 128;
 
     private CryptoUtils() {
     }
@@ -83,5 +85,16 @@ public final class CryptoUtils {
     public static SecretKey aesKeyFromBytes(byte[] keyBytes) {
         return new SecretKeySpec(keyBytes, "AES");
     }
-}
 
+    public static byte[] encryptWithAes(byte[] plainBytes, SecretKey aesKey, byte[] iv) throws GeneralSecurityException {
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(Cipher.ENCRYPT_MODE, aesKey, new GCMParameterSpec(GCM_TAG_BITS, iv));
+        return cipher.doFinal(plainBytes);
+    }
+
+    public static byte[] decryptWithAes(byte[] encryptedBytes, SecretKey aesKey, byte[] iv) throws GeneralSecurityException {
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(Cipher.DECRYPT_MODE, aesKey, new GCMParameterSpec(GCM_TAG_BITS, iv));
+        return cipher.doFinal(encryptedBytes);
+    }
+}

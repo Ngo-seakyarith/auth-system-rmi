@@ -3,3 +3,4 @@ target/
 keys/
 lib/*.jar
 sources.txt
+config.properties

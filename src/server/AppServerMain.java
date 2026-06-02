@@ -2,6 +2,7 @@ package server;
 
 import auth.AuthService;
 import common.AppConfig;
+import common.Database;
 import common.RmiNames;
 
 import java.rmi.registry.LocateRegistry;
@@ -14,7 +15,7 @@ public class AppServerMain {
         Registry registry = LocateRegistry.getRegistry(config.rmiHost(), config.rmiRegistryPort());
         AuthService authService = (AuthService) registry.lookup(RmiNames.AUTH_SERVICE);
 
-        AppServer appServer = new AppServerImpl(authService);
+        AppServer appServer = new AppServerImpl(authService, new Database(config));
         registry.rebind(RmiNames.APP_SERVER, appServer);
 
         System.out.println("Application server is running.");
